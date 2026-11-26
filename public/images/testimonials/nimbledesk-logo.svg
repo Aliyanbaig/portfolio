@@ -1,0 +1,8 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 260 58" role="img" aria-labelledby="title">
+  <title id="title">NimbleDesk</title>
+  <g fill="none" stroke="#234469" stroke-width="4">
+    <rect x="5" y="9" width="30" height="30" rx="8"/>
+    <path d="M15 19h10v10H15z" fill="#35b79f" stroke="#35b79f"/>
+  </g>
+  <text x="47" y="39" fill="#234469" font-family="Arial, sans-serif" font-size="30" font-weight="700" letter-spacing="-1.2">Nimble<tspan font-weight="400">Desk</tspan></text>
+</svg>

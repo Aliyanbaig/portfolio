@@ -26,7 +26,7 @@ Adapted its oversized editorial typography, warm paper/orange/black palette, hai
 
 The Playwright suite covers:
 
-- Home, offerings, both project routes, and the missing-page view at widths 320, 390, 768, 1024, 1440, 1920, and 2560 pixels.
+- Home, offerings, both project routes, and the missing-page view at widths 320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1440, 1920, and 2560 pixels.
 - Horizontal overflow, image loading, runtime errors, and internal link targets.
 - Mobile menu focus cycle, Escape, focus restoration, selection, scroll unlock, and desktop resize.
 - Career disclosure, carousel keyboard interaction, and reduced-motion video controls.
@@ -41,3 +41,11 @@ Visual review also includes short landscape, mobile, tablet, desktop, and ultraw
 - Existing project content uses designed typographic covers because no project screenshots were supplied. The motion reel is labeled as design inspiration.
 - Check real device/browser behavior periodically, especially mobile Safari media playback. Current automated coverage uses Chromium.
 - Vite reports a harmless dependency-level `use client` directive warning from lucide-react during builds; the production build succeeds.
+
+## Responsive regression audit — November 26, 2026
+
+- Re-audited the home page, offerings page, both project detail pages, and the custom not-found page at all 14 widths listed above.
+- No horizontal overflow, out-of-viewport layout boxes, unloaded images, or page runtime errors were reproduced. The existing mobile menu, testimonial and project-context carousels, responsive card grids, and reduced-motion video controls remained functional.
+- Visually checked the home page and offerings/project detail layouts at narrow mobile, tablet, and desktop widths. Behance covers are lazy-loaded; they appear when scrolled into view, so the blank covers seen in an unscrolled full-page capture were a screenshot artifact rather than a user-facing issue.
+- No CSS or component layout changes were needed. The mobile contact area uses email and telephone links; the site has no contact form.
+- Expanded the Playwright viewport regression loop to include every requested viewport size, retaining the existing 2560-pixel ultrawide check.

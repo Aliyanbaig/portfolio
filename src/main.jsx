@@ -7,11 +7,13 @@ import {
   ArrowUpRight,
   Pause,
   Play,
+  Quote,
   X,
 } from "lucide-react";
 import "./styles.css";
 import { PROFILE, projects } from "./content.js";
 import { behanceProjects } from "./behance-projects.js";
+import { sampleTestimonials } from "./testimonials.js";
 
 const BOOKING_URL = "";
 const bookingHref =
@@ -1001,15 +1003,139 @@ function TestimonialStyleStories() {
   );
 }
 
+function ClientStories() {
+  const [index, setIndex] = useState(0);
+  const pointerStart = useRef(null);
+  const story = sampleTestimonials[index];
+  const move = (amount) =>
+    setIndex((value) =>
+      (value + amount + sampleTestimonials.length) % sampleTestimonials.length,
+    );
+
+  return (
+    <section
+      className="client-stories section-pad"
+      id="HOME-12"
+      data-audit="HOME-12"
+      aria-labelledby="client-stories-title"
+    >
+      <div className="client-stories-heading">
+        <div>
+          <Eyebrow number="08">ILLUSTRATIVE SAMPLE TESTIMONIALS</Eyebrow>
+          <h2 id="client-stories-title">Thoughtful design, made for people.</h2>
+          <p className="client-stories-disclosure">
+            All companies, reviewers, and quotes below are fictional demonstration content.
+          </p>
+        </div>
+        <div className="client-credibility" aria-label="Selected professional work">
+          <span className="client-credibility-mark" aria-hidden="true">AB.</span>
+          <span>
+            <strong>Aliyan Baig</strong>
+            <small>UX/UI · Web · Product design</small>
+          </span>
+        </div>
+      </div>
+
+        <div
+        className="client-story-card"
+          style={{
+            "--client-brand": story.brand,
+            "--client-accent": story.accent,
+            "--client-avatar": story.avatar,
+          }}
+        role="region"
+        aria-label="Client testimonial carousel"
+        aria-roledescription="carousel"
+        aria-live="polite"
+        tabIndex="0"
+        onKeyDown={(event) => {
+          if (event.key === "ArrowLeft") move(-1);
+          if (event.key === "ArrowRight") move(1);
+        }}
+        onPointerDown={(event) => {
+          pointerStart.current = event.clientX;
+        }}
+        onPointerCancel={() => {
+          pointerStart.current = null;
+        }}
+        onPointerUp={(event) => {
+          if (pointerStart.current === null) return;
+          const delta = event.clientX - pointerStart.current;
+          pointerStart.current = null;
+          if (Math.abs(delta) > 55) move(delta < 0 ? 1 : -1);
+        }}
+      >
+        <figure
+          className="client-story-visual"
+        >
+          <img
+            key={story.id}
+            className="client-story-project-image"
+            src={story.projectVisual}
+            alt={story.visualAlt}
+            loading="lazy"
+            decoding="async"
+          />
+          <div className="client-story-visual-logo">
+            <img src={story.logo} alt={`${story.company} logo`} />
+          </div>
+          <figcaption className="client-story-visual-caption">
+            Portfolio visual · illustrative concept only
+          </figcaption>
+        </figure>
+
+        <div className="client-story-content" key={story.id}>
+          <div className="client-story-identity">
+            <strong>{story.company}</strong>
+            <span>{story.industry} · Fictional sample brand</span>
+          </div>
+          <div className="client-story-project">
+            <span>PROJECT</span>
+            <strong>{story.project}</strong>
+          </div>
+          <Quote className="client-story-quote-icon" aria-hidden="true" />
+          <blockquote className="client-story-quote">“{story.quote}”</blockquote>
+          <div className="client-story-author">
+            <span
+              className="client-story-avatar"
+              role="img"
+              aria-label={`${story.reviewer} initials avatar`}
+            >
+              {story.initials}
+            </span>
+            <span>
+              <strong>{story.reviewer}</strong>
+              <small>{story.designation} · {story.company}</small>
+            </span>
+          </div>
+          <div className="client-story-footer">
+            <span className="client-story-count" aria-label={`Slide ${index + 1} of ${sampleTestimonials.length}`}>
+              {String(index + 1).padStart(2, "0")}/{String(sampleTestimonials.length).padStart(2, "0")}
+            </span>
+            <div className="slider-controls">
+              <button type="button" aria-label="Previous testimonial" onClick={() => move(-1)}>
+                <ArrowLeft aria-hidden="true" />
+              </button>
+              <button type="button" aria-label="Next testimonial" onClick={() => move(1)}>
+                <ArrowRight aria-hidden="true" />
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+  );
+}
+
 function Recognition() {
   return (
     <section
       className="recognition section-pad"
       id="awards"
-      data-audit="HOME-12"
+      data-audit="HOME-13"
     >
       <div className="recognition-heading">
-        <Eyebrow number="08">TRAINING & LEARNING</Eyebrow>
+        <Eyebrow number="09">TRAINING & LEARNING</Eyebrow>
         <h2>
           Learning that
           <br />
@@ -1051,7 +1177,7 @@ function StoreTeaser() {
     <section
       className="store-teaser section-pad"
       id="HOME-13"
-      data-audit="HOME-13"
+      data-audit="HOME-14"
     >
       <SectionHeading
         label="DESIGN OFFERINGS"
@@ -1087,14 +1213,14 @@ function ContactCTA() {
     <section
       className="contact-cta section-pad"
       id="HOME-14"
-      data-audit="HOME-14"
+      data-audit="HOME-15"
     >
       <div className="contact-image reveal">
         <PortraitImage alt="Aliyan Baig" />
         <span>ALIYAN BAIG · UX/UI</span>
       </div>
       <div className="contact-copy">
-        <Eyebrow number="09">LET’S CONNECT</Eyebrow>
+        <Eyebrow number="10">LET’S CONNECT</Eyebrow>
         <h2>Let’s create something thoughtful together.</h2>
         <p>
           Get in touch about UX/UI design, web design, design systems or product
@@ -1113,8 +1239,8 @@ function Footer() {
   return (
     <footer
       className="footer"
-      id="HOME-15"
-      data-audit="HOME-15"
+      id="HOME-16"
+      data-audit="HOME-16"
       data-store-audit="STORE-03"
     >
       <div className="footer-top">
@@ -1178,6 +1304,7 @@ function Home() {
         <Services />
         <VisualFeed />
         <TestimonialStyleStories />
+        <ClientStories />
         <Recognition />
         <StoreTeaser />
         <ContactCTA />

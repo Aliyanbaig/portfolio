@@ -1,0 +1,6 @@
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 280 58" role="img" aria-labelledby="title">
+  <title id="title">Morrow and Company</title>
+  <circle cx="27" cy="29" r="23" fill="#49382b"/>
+  <path d="M18 38V20l9 10 9-10v18" fill="none" stroke="#f4eadf" stroke-linecap="round" stroke-linejoin="round" stroke-width="2.8"/>
+  <text x="62" y="37" fill="#49382b" font-family="Georgia, serif" font-size="28" letter-spacing=".3">morrow <tspan font-size="17">&amp; co.</tspan></text>
+</svg>

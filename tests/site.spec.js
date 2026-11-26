@@ -10,7 +10,10 @@ const routes = [
   "/missing-page",
 ];
 
-for (const width of [320, 390, 768, 1024, 1440, 1920, 2560]) {
+for (const width of [
+  320, 360, 375, 390, 414, 430, 600, 768, 820, 1024, 1280, 1440, 1920,
+  2560,
+]) {
   test(`all pages fit a ${width}px viewport`, async ({ page }) => {
     await page.setViewportSize({ width, height: width < 600 ? 844 : 1000 });
     await page.emulateMedia({ reducedMotion: "reduce" });
@@ -110,6 +113,70 @@ test("career disclosure and carousel preserve content and keyboard focus", async
   await expect(page.locator(".story-summary")).toContainText("faith-based");
   await page.keyboard.press("ArrowLeft");
   await expect(page.locator(".story-summary")).toContainText("emergency");
+});
+
+test("illustrative testimonial carousel updates all four fictional slides", async ({
+  page,
+}) => {
+  await page.goto("/#HOME-12");
+  const carousel = page.getByRole("region", {
+    name: "Client testimonial carousel",
+  });
+  await expect(page.getByText("ILLUSTRATIVE SAMPLE TESTIMONIALS")).toBeVisible();
+
+  const slides = [
+    ["NimbleDesk", "Maya Collins", "215154905.webp"],
+    ["Morrow & Co.", "Daniel Reyes", "196599477.webp"],
+    ["LumaPay", "Sofia Bennett", "223576109.webp"],
+    ["ArenaLoop", "Jordan Reed", "220003677.webp"],
+  ];
+  const next = page.getByRole("button", { name: "Next testimonial" });
+  for (const [index, [company, reviewer, visual]] of slides.entries()) {
+    await expect(page.locator(".client-story-count")).toHaveText(
+      `${String(index + 1).padStart(2, "0")}/04`,
+    );
+    await expect(page.locator(".client-story-identity strong")).toHaveText(company);
+    await expect(page.locator(".client-story-author strong")).toHaveText(reviewer);
+    await expect(page.locator(".client-story-project-image")).toHaveAttribute(
+      "src",
+      `/images/projects/${visual}`,
+    );
+    const projectImage = page.locator(".client-story-project-image");
+    await expect.poll(() => projectImage.evaluate((image) => image.naturalWidth)).toBe(808);
+    const logo = page.getByRole("img", { name: `${company} logo` });
+    await expect(logo).toBeVisible();
+    await expect.poll(() => logo.evaluate((image) => image.naturalWidth)).toBeGreaterThan(0);
+    if (index < slides.length - 1) await next.click();
+  }
+
+  await next.click();
+  await expect(page.locator(".client-story-count")).toHaveText("01/04");
+  await carousel.focus();
+  await page.keyboard.press("ArrowRight");
+  await expect(page.locator(".client-story-identity strong")).toHaveText("Morrow & Co.");
+
+  await page.setViewportSize({ width: 390, height: 844 });
+  await expect(page.locator(".client-story-card")).toBeVisible();
+  await expect(page.locator(".client-story-project-image")).toHaveJSProperty(
+    "naturalWidth",
+    808,
+  );
+  const bounds = await carousel.boundingBox();
+  await carousel.dispatchEvent("pointerdown", {
+    pointerId: 1,
+    pointerType: "touch",
+    isPrimary: true,
+    clientX: bounds.x + bounds.width * 0.8,
+    clientY: bounds.y + bounds.height * 0.5,
+  });
+  await carousel.dispatchEvent("pointerup", {
+    pointerId: 1,
+    pointerType: "touch",
+    isPrimary: true,
+    clientX: bounds.x + bounds.width * 0.2,
+    clientY: bounds.y + bounds.height * 0.5,
+  });
+  await expect(page.locator(".client-story-count")).toHaveText("03/04");
 });
 
 test("reduced motion leaves the reel paused and manual playback can be paused", async ({
